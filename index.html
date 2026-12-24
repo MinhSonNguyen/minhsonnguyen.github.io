@@ -1,11 +1,19 @@
 <!doctype html>
-<html>
+<html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Untitled Document</title>
+<title>Du lịch Việt Nam | Vietnam Travel</title>
     <link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/owl.carousel.min.css">
 	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<style>
+		/* Menu thả xuống */
+		.menu-wrap{ position: relative; display: inline-block; }
+		.menu-btn{ font-size: 25px; padding: 5px 10px; background: none; border: none; cursor: pointer; }
+		.menu-list{ position: absolute; right: 0; top: 50px; z-index: 10; white-space: nowrap; list-style: none; background: #ECFF7D; text-align: left; font-size: 20px; }
+		.menu-list a{ display: block; padding: 10px 20px; color: #202c2d; }
+		.banner-text button{ cursor: pointer; }
+	</style>
 </head>
 	
 <body>
@@ -16,7 +24,15 @@
 			  <a href="index.html"><img src="img/logo.jpg"></a>
 		   </div>
 		   <nav class="menu">
-		     <a href="">&#9776;</a> 
+		     <div class="menu-wrap">
+		     <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-list">&#9776;</button>
+		     <ul class="menu-list" id="menu-list" hidden>
+			   <li><a href="#tin-tuc">Tin du lịch</a></li>
+			   <li><a href="#bo-suu-tap">Bộ sưu tập ảnh</a></li>
+			   <li><a href="#food-tour">Food tour Hải Phòng</a></li>
+			   <li><a href="#lien-he">Liên hệ</a></li>
+		     </ul>
+		     </div>
 		   </nav>
 	   </div> 
    </header>
@@ -28,16 +44,17 @@
 		  <div class="banner-text">
 		    <h1>TRAVEL</h1> 
 		    <h2>Go where you feel most alive,</h2>
-			<button>"Let go"</button>
+			<button type="button" id="let-go">"Let go"</button>
 		  </div>
 	   </div>
 	   <div class="services">
-		   <h1>LATEST TRAVEL NEWS</h1>
+		   <h1 id="tin-tuc">LATEST TRAVEL NEWS</h1>
+		   <!-- BẢN NHÁP: ba tiêu đề tin dưới đây là nội dung đoán, cần thay bằng tin thật rồi bỏ chữ [Nháp] -->
 		   <div class="container">
 		      <div class="box">
 			    <img src="img/silhouette-people-happy-time_1150-5371.jpg">
 				<h2>Fri,Jun 19,2020</h2>
-				<h3><a href="index.html"> Click ads </a></h3>
+				<h3><a href="#anh-ha-long">[Nháp] Rủ nhóm bạn đi vịnh Hạ Long</a></h3>
 			  </div>
 		      <div class="box">
 				<div class="owl-carousel">
@@ -46,20 +63,20 @@
                     <div> <img src="img/img_mountains.jpg"> </div>
                 </div>
 				<h2>Sat, Sep 9,2020</h2>
-				<h3><a href="index.html"> Click </a></h3>
+				<h3><a href="#bo-suu-tap">[Nháp] Ngắm cảnh thiên nhiên qua ảnh</a></h3>
 			  </div>
 		      <div class="box">
 			    <img src="img/woman-enjoying-breath-wind_23-2147670157.jpg">
 			    <h2>Wed, Oct 16,2020</h2>
-				<h3><a href="index.html"> Click img </a></h3>
+				<h3><a href="#anh-quy-nhon">[Nháp] Một mình ra biển Quy Nhơn</a></h3>
 			  </div>
 		   </div>
 	   </div>
 	   <div class="bosuutap">
-		  <h1>MASTER PHOTO TOUR</h1>
+		  <h1 id="bo-suu-tap">MASTER PHOTO TOUR</h1>
 		  <div class="container">
 		    <div class="box-1">
-			   <img src="img/du-lich-ha-long-lan-dau-ban-nen-chu-y-dieu-gi1.jpg">
+			   <img id="anh-ha-long" src="img/du-lich-ha-long-lan-dau-ban-nen-chu-y-dieu-gi1.jpg">
 			</div>
 			<div class="box-1">
 			   <img src="img/thue-can-ho-landmark81-2.jpg"> 
@@ -71,7 +88,7 @@
 				<img src="img/photo1580209816054faed0747e838.jpg">
 			</div>
 			<div class="box-1">
-				<img src="img/ve-dep-quy-nhon-5.jpg">
+				<img id="anh-quy-nhon" src="img/ve-dep-quy-nhon-5.jpg">
 			</div>
 			<div class="box-1">
 				<img src="img/52e7d5424d50a814f6da8c7dda79367d1d38d6ed5b586c4870287cd09345cd5eb1_1280.jpg">
@@ -79,7 +96,7 @@
 	      </div>
       </div>
 	  <div class="container">
-		<div class="hinh">
+		<div class="hinh" id="food-tour">
 		  <img src="img/anh-bia-food-tour-1360-1595581-8635-6430-1597047990.png">  
 		</div>
 	  </div>
@@ -96,28 +113,30 @@
 	 
 <footer class="footer-main">
 	<div class="khung-1">
-	  <form>
+	  <!-- BẢN NHÁP: đoán đây là form liên hệ. Form chưa gửi dữ liệu đi đâu. -->
+	  <form id="lien-he">
 		<table>
 			<tr>
-				<td><input type="text" name="ten-dang-nhap"
-						   placeholder="Ten dang nhap"></td>
-				<td><input type="text" name="ten-dang-nhap"></td>
+				<td><label for="ho-ten">Họ tên</label></td>
+				<td><input type="text" id="ho-ten" name="ho-ten" autocomplete="name" required></td>
 			</tr>
-				
 			<tr>
-				<td colspan="2"><input type="text" class="cs-input"></td>
+				<td><label for="email">Email</label></td>
+				<td><input type="email" id="email" name="email" autocomplete="email" required></td>
 			</tr>
-			
 			<tr>
-				<td colspan="2"><input type="text" class="cs-input"></td>
+				<td><label for="diem-den">Điểm đến quan tâm</label></td>
+				<td><input type="text" id="diem-den" name="diem-den" class="cs-input"></td>
 			</tr>
-			
 			<tr>
-				<td colspan="2"><input type="checkbox">Noi dung</td>
+				<td><label for="noi-dung">Nội dung</label></td>
+				<td><input type="text" id="noi-dung" name="noi-dung" class="cs-input" required></td>
 			</tr>
-			
 			<tr>
-				<td colspan="2"><input type="submit"></td>
+				<td colspan="2"><input type="checkbox" id="dong-y" name="dong-y"> <label for="dong-y">Tôi đồng ý nhận phản hồi qua email</label></td>
+			</tr>
+			<tr>
+				<td colspan="2"><input type="submit" value="Gửi"> <span id="form-status" role="status"></span></td>
 			</tr>
 		</table>
 	</form>
@@ -131,11 +150,28 @@
 	<script>
 	$(document).ready(function(){
     $(".owl-carousel").owlCarousel();
-    });	
-	
-	
-	
-	
+
+		var $btn = $(".menu-btn"), $list = $("#menu-list");
+		function setMenu(open){
+			$list.prop("hidden", !open);
+			$btn.attr("aria-expanded", String(open));
+		}
+		$btn.on("click", function(){ setMenu($list.prop("hidden")); });
+		$list.on("click", "a", function(){ setMenu(false); });
+		$(document).on("keydown", function(e){
+			if (e.key === "Escape" && !$list.prop("hidden")) { setMenu(false); $btn.trigger("focus"); }
+		});
+
+		$("#let-go").on("click", function(){
+			document.getElementById("tin-tuc").scrollIntoView({behavior: "smooth"});
+		});
+
+		// Form chưa nối với dịch vụ nào: chỉ báo cho người dùng, không gửi dữ liệu.
+		$("#lien-he").on("submit", function(e){
+			e.preventDefault();
+			$("#form-status").text("Form đang thử nghiệm, nội dung chưa được gửi đi.");
+		});
+    });
 	</script>
 	
 	
